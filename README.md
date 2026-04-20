@@ -1,69 +1,53 @@
 # SmartAttend: AI-Powered Academic Management System
 
-SmartAttend is a modern, full-stack academic management solution designed to streamline attendance tracking, university communication, and performance analytics. built with a "Privacy-First" approach, it offers high-fidelity visual feedback and ultra-fast performance.
+SmartAttend is a modern, modular academic management solution featuring a high-performance React frontend and a robust Firebase backend.
 
-## 🚀 Vision
-To replace outdated manual attendance registers with an intelligent, role-based platform that provides real-time insights for students, faculty, and administrators.
+## 📂 Project Structure
 
-## ✨ Core Features
+This project is organized into two main modules:
 
-### 👨‍🎓 Student Portal
-- **Dashboard Insights**: Subject-wise attendance breakdown with circular progress charts.
-- **Weekly Schedule**: A visual, grid-based timetable with room numbers and faculty details.
-- **Notice Center**: Real-time university announcements with priority filtering.
-- **QR Scanning**: Secure, location-aware (future) attendance marking.
+### 💻 [Frontend](./frontend)
+The user interface and client-side logic.
+- **Framework**: React 18, Vite, TypeScript.
+- **Styling**: Tailwind CSS v4, Glassmorphism, Mesh Gradients.
+- **State Management**: React Context API.
 
-### 👩‍🏫 Faculty Dashboard
-- **Class Management**: Effortless attendance marking and session history tracking.
-- **Subject Analytics**: Automated calculation of average attendance and student participation.
-- **Daily Schedule**: A dedicated "My Schedule" view showing upcoming classes and assigned rooms.
-- **QR Generation**: Dynamic QR code generation for secure student check-ins.
+### ⚙️ [Backend](./backend)
+The server-side logic and database configuration.
+- **Platform**: Firebase (Cloud Functions, Firestore, Auth).
+- **Functions**: Node.js 18.
+- **Rules**: Firestore Security Rules & Indexes.
 
-### 🛡️ Admin Suite
-- **User Management**: full control over student and staff profiles and role assignments.
-- **Activity Monitoring**: A global "Activity Stream" to audit system events and security.
-- **Broadcasting**: Centralized notice board to circulate information across the campus.
-- **Reports**: Comprehensive PDF reports for classes, subjects, and individual student progress.
+---
 
-## 🛠️ Technology Stack
-- **Frontend**: React 18 (Vite), TypeScript, Tailwind CSS v4.
-- **Real-time Engine**: Firebase (Firestore, Auth, Functions).
-- **Aesthetics**: Ultra-Premium Glassmorphism 2.0, Framer Motion transitions, Mesh Gradient Backgrounds.
-- **Intelligence**: Vertex AI (Gemini Pro) via Firebase Cloud Functions for attendance insights.
-
-## 📦 Setup & Deployment
+## 🚀 Getting Started
 
 ### 1. Prerequisites
 - Node.js 18+
-- A Google Cloud / Firebase Project
+- Firebase CLI (`npm install -g firebase-tools`)
 
-### 2. Installation
+### 2. Frontend Setup
 ```powershell
-# Clone the repository
-git clone <repository-url>
-cd mithra
-
-# Install dependencies
+cd frontend
 npm install
-```
-
-### 3. Environment Config
-Replace the placeholders in `src/lib/firebase.ts` with your actual Firebase configuration keys from the Firebase Console.
-
-### 4. Running Locally
-```powershell
 npm run dev
 ```
 
-### 5. Deployment
+### 3. Backend Setup
 ```powershell
-npm run build
+cd backend
+# Deploying to Firebase
+firebase use <your-project-id>
 firebase deploy
 ```
 
-## 🔒 Security
-- **Role-Based Access Control (RBAC)**: Strict Firestore security rules ensure students can only access their records and public notices.
-- **JWT Authentication**: Powered by Firebase Auth for industry-standard security.
+## ✨ Core Features
+- **Attendance Tracking**: Marking, Session Management, and QR Scanning.
+- **Notice Board**: Role-based university announcements.
+- **Timetable**: Day-wise weekly schedules with room assignments.
+- **Admin Dashboard**: System activity monitoring and user management.
+- **AI Insights**: Personalized feedback powered by Gemini Pro.
 
-## 📄 License
-This project was developed for academic purposes as a Final Year CSE Project.
+## 📄 Documentation
+- [Root Documentation](./DOCUMENTATION.md) — Comprehensive architecture and manual.
+- [Walkthrough History](./C:/Users/nithi/.gemini/antigravity/brain/4093c0c1-30e0-49f2-b053-23979046173a/walkthrough.md) — Implementation logs.
