@@ -1,0 +1,73 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function getRole() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
+    }
+
+    function isStudent() {
+      return isAuthenticated() && getRole() == 'student';
+    }
+
+    function isFaculty() {
+      return isAuthenticated() && getRole() == 'faculty';
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && getRole() == 'admin';
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Users collection
+    match /users/{userId} {
+      // Anyone authenticated can read user profiles (for name lookup)
+      allow read: if isAuthenticated();
+      // Users can only create/update their own document
+      allow create: if isOwner(userId);
+      allow update: if isOwner(userId) || isAdmin();
+      // Only admins can delete users
+      allow delete: if isAdmin();
+    }
+
+    // Classes collection
+    match /classes/{classId} {
+      allow read: if isAuthenticated();
+      // Only faculty can create/update classes they own; admins can do anything
+      allow create: if isFaculty() || isAdmin();
+      allow update: if isAdmin() ||
+        (isFaculty() && resource.data.facultyId == request.auth.uid);
+      allow delete: if isAdmin();
+    }
+
+    // Attendance collection
+    match /attendance/{sessionId} {
+      allow read: if isAuthenticated();
+      // Faculty and admins can create attendance records
+      allow create: if isFaculty() || isAdmin();
+      // Faculty who created it or admin can update
+      allow update: if isAdmin() ||
+        (isFaculty() && resource.data.markedBy == request.auth.uid);
+      allow delete: if isAdmin();
+    }
+
+    // QR Sessions
+    match /qrSessions/{sessionId} {
+      allow read: if isAuthenticated();
+      // Faculty and admins can create QR sessions
+      allow create: if isFaculty() || isAdmin();
+      // Any student can update (to mark themselves present), faculty/admin can also update
+      allow update: if isAuthenticated();
+      allow delete: if isAdmin() ||
+        (isFaculty() && resource.data.markedBy == request.auth.uid);
+    }
+  }
+}
