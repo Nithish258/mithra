@@ -2,6 +2,13 @@
 
 SmartAttend is a modern, modular academic management solution featuring a high-performance React frontend and a robust Firebase backend.
 
+## 📥 Getting the Code
+To clone this project to your local machine:
+```powershell
+git clone https://github.com/Nithish258/mithra.git
+cd mithra
+```
+
 ## 📂 Project Structure
 
 This project is organized into two main modules:
